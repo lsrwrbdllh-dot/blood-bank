@@ -10,6 +10,8 @@ USE blood_bank;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
+DROP PROCEDURE IF EXISTS sp_issue_blood_unit;
+DROP VIEW IF EXISTS vw_available_blood_stock;
 DROP TABLE IF EXISTS IssueDetails;
 DROP TABLE IF EXISTS BloodIssues;
 DROP TABLE IF EXISTS RequestDetails;
@@ -274,8 +276,8 @@ BEGIN
   WHERE rd.id = p_request_detail_id
   FOR UPDATE;
 
-  IF v_request_status IN ('rejected','cancelled','fulfilled') THEN
-    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Request is not open for issuing';
+  IF v_request_status NOT IN ('approved','partial') THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Request must be approved before issuing';
   END IF;
 
   SELECT COUNT(*) INTO v_issued_count
