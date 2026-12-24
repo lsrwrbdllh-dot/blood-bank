@@ -3,7 +3,7 @@
 نظام إدارة بنك الدم الجامعي — مشروع قاعدة بيانات مستقل.
 
 ## التقنية المعتمدة
-- **MySQL 8.0+** وInnoDB.
+- **MySQL 8.0.16+** وInnoDB.
 - ترميز UTF-8: `utf8mb4`.
 - SQL scripts قابلة للتنفيذ من MySQL Workbench أو MySQL CLI.
 - هذا المستودع خاص ببنك الدم، ولا يحتوي مشروع السوبر ماركت.
@@ -22,7 +22,7 @@
 - `source-files/`: الملفات الأصلية التي رُفعت للمستودع.
 
 ## ترتيب التشغيل
-1. افتح MySQL Workbench واتصل بخادم MySQL 8.0 أو أحدث.
+1. افتح MySQL Workbench واتصل بخادم MySQL 8.0.16 أو أحدث.
 2. نفّذ `database/01_schema.sql` كاملًا.
 3. نفّذ `database/02_seed_demo.sql` لإضافة بيانات تدريبية.
 4. نفّذ `database/03_reports_and_crud.sql` للاستعلامات والتقارير.
