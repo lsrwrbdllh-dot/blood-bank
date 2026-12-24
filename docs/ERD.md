@@ -49,12 +49,12 @@ erDiagram
         VARCHAR description
     }
     ROLE_PERMISSIONS {
-        SMALLINT role_id PK, FK
-        SMALLINT permission_id PK, FK
+        SMALLINT role_id PK
+        SMALLINT permission_id PK
     }
     USERS {
         BIGINT id PK
-        BIGINT employee_id FK, UK
+        BIGINT employee_id FK
         SMALLINT role_id FK
         VARCHAR username UK
         VARCHAR password_hash
@@ -154,7 +154,7 @@ erDiagram
         BIGINT id PK
         BIGINT issue_id FK
         BIGINT request_detail_id FK
-        BIGINT unit_id FK, UK
+        BIGINT unit_id FK
     }
 
     BLOOD_TYPES ||--o{ DONORS : classifies
